@@ -1,0 +1,21 @@
+{
+  "name": "محرابي — رفيقك اليومي للعبادة والسكينة",
+  "short_name": "محرابي",
+  "description": "تطبيق محرابي للخدمات الإسلامية المتكاملة: مواقيت الصلاة والأذان، القرآن الكريم، القبلة، المساجد القريبة، الأذكار، المسبحة، تتبع العبادات ورمضان بدون إعلانات.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0B1411",
+  "theme_color": "#0E5A46",
+  "orientation": "portrait-primary",
+  "categories": ["lifestyle", "books", "utilities"],
+  "icons": [
+    {
+      "src": "./assets/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

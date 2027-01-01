@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light" data-palette="emerald">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; script-src 'self'; base-uri 'self'; form-action 'self';">
+  <title>محرابي — تطبيق الصلاة والخدمات الإسلامية المتكاملة بدون إعلانات</title>
+  <meta name="description" content="محرابي (Mihrabi) رفيقك اليومي للعبادة والسكينة: مواقيت الصلاة والأذان الذكي، شريط الوقت المتبقي، القرآن الكريم، القبلة، المساجد القريبة، الأذكار، المسبحة، رمضان والتقويم الهجري — مجاني بالكامل وبدون إعلانات.">
+  <meta name="keywords" content="محرابي, Mihrabi, مواقيت الصلاة, الأذان, القرآن الكريم, اتجاه القبلة, الأذكار, المسبحة, رمضان, التقويم الهجري, تطبيق إسلامي بدون إعلانات">
+  <meta name="author" content="فريق تطبيق محرابي">
+  <meta name="theme-color" content="#0E5A46">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph & Social Cards -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_AR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:site_name" content="محرابي — Mihrabi">
+  <meta property="og:title" content="محرابي — رفيقك اليومي للعبادة والسكينة">
+  <meta property="og:description" content="مواقيت الصلاة والأذان التكيفي، القرآن الكريم، القبلة، الأذكار، تتبع العبادات ورمضان في تطبيق أندرويد مجاني وخالٍ تماماً من الإعلانات.">
+  <meta property="og:image" content="./assets/logo.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="محرابي — Mihrabi | رفيقك اليومي للعبادة والسكينة">
+  <meta name="twitter:description" content="مواقيت صلاة دقيقة، تنبيهات أذان ذكية، قرآن كريم، قبلة وأذكار بدون إعلانات.">
+
+  <link rel="icon" type="image/svg+xml" href="./assets/logo.svg">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+
+  <!-- Schema.org Structured Data (SoftwareApplication) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "محرابي — Mihrabi",
+    "alternateName": "Mihrabi",
+    "operatingSystem": "Android 7.0+",
+    "applicationCategory": "LifestyleApplication",
+    "inLanguage": ["ar", "en", "fr"],
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "تطبيق الصلاة والخدمات الإسلامية المتكاملة: مواقيت الصلاة والأذان، القرآن الكريم، القبلة، المساجد القريبة، الأذكار، المسبحة، تتبع العبادات ورمضان بدون إعلانات.",
+    "softwareVersion": "2.0"
+  }
+  </script>
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main-content" data-i18n="skip_content">تخطي إلى المحتوى الرئيسي</a>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="./index.html" class="brand" aria-label="محرابي — الصفحة الرئيسية">
+        <img src="./assets/logo.svg" alt="" width="42" height="42">
+        <span>
+          <span data-i18n="brand_name">محرابي</span>
+          <span class="brand-sub" data-i18n="brand_tagline">رفيقك اليومي للعبادة</span>
+        </span>
+      </a>
+
+      <nav aria-label="التنقل الرئيسي">
+        <ul class="nav-links">
+          <li><a href="#features" data-i18n="nav_features">المميزات</a></li>
+          <li><a href="#alerts" data-i18n="nav_alerts">التنبيهات الذكية</a></li>
+          <li><a href="#themes" data-i18n="nav_themes">الهوية والألوان</a></li>
+          <li><a href="#faq" data-i18n="nav_faq">الأسئلة الشائعة</a></li>
+          <li><a href="./privacy.html" data-i18n="nav_privacy">الخصوصية</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="تغيير اللغة">
+          <button type="button" class="lang-btn" data-lang="ar" aria-pressed="true">AR</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
+        </div>
+
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="تبديل المظهر الفاتح والداكن" aria-pressed="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn menu-toggle" id="menu-open" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Accessible Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-backdrop" id="menu-backdrop"></div>
+    <aside class="mobile-drawer-panel" role="dialog" aria-modal="true" aria-label="قائمة التنقل">
+      <div class="nav-inner">
+        <span class="brand">
+          <img src="./assets/logo.svg" alt="" width="36" height="36">
+          <span data-i18n="brand_name">محرابي</span>
+        </span>
+        <button type="button" class="icon-btn" id="menu-close" aria-label="إغلاق القائمة">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <ul class="mobile-drawer-links">
+        <li><a href="#features" data-i18n="nav_features">المميزات</a></li>
+        <li><a href="#alerts" data-i18n="nav_alerts">التنبيهات الذكية</a></li>
+        <li><a href="#themes" data-i18n="nav_themes">الهوية والألوان</a></li>
+        <li><a href="#faq" data-i18n="nav_faq">الأسئلة الشائعة</a></li>
+        <li><a href="./privacy.html" data-i18n="nav_privacy">سياسة الخصوصية</a></li>
+        <li><a href="./terms.html" data-i18n="nav_terms">شروط الاستخدام</a></li>
+      </ul>
+      <a href="#download" class="btn btn-primary" data-i18n="cta_download">احصل على التطبيق</a>
+    </aside>
+  </div>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow eyebrow-gold" data-i18n="hero_eyebrow">إصدار 2.0 • مجاني بالكامل وبدون إعلانات</span>
+          <h1 class="hero-title" id="hero-heading">
+            <span data-i18n="hero_title_1">تطبيق</span>
+            <span class="gold-accent" data-i18n="brand_name">محرابي</span>
+            <span data-i18n="hero_title_2">— رفيقك الهادئ للعبادة ومواقيت الصلاة</span>
+          </h1>
+          <p class="hero-desc" data-i18n="hero_desc">
+            تجربة إسلامية متكاملة تجمع مواقيت الصلاة الفلكية الدقيقة، التنبيهات التكيفية بملء الشاشة، شريط الوقت المتبقي المباشر، القرآن الكريم والتلاوات، بوصلة القبلة، المساجد القريبة، الأذكار، وتتبع العبادات — بتصميم أندلسي هادئ يحترم خصوصيتك ويعمل دون إنترنت.
+          </p>
+          <div class="hero-cta">
+            <a href="#download" class="btn btn-gold" data-i18n="cta_download_android">تحميل تطبيق أندرويد</a>
+            <a href="#features" class="btn btn-glass" data-i18n="cta_explore">استكشف جميع الخدمات</a>
+          </div>
+          <div class="hero-badges">
+            <span class="trust-pill" data-i18n="badge_adfree">خالي تماماً من الإعلانات</span>
+            <span class="trust-pill" data-i18n="badge_offline">يعمل دون إنترنت</span>
+            <span class="trust-pill" data-i18n="badge_privacy">خصوصية كاملة</span>
+            <span class="trust-pill" data-i18n="badge_langs">عربي • English • Français</span>
+          </div>
+        </div>
+
+        <!-- Interactive Live Phone Showcase -->
+        <div class="phone-stage">
+          <div class="phone-frame" aria-label="معاينة تفاعلية لتطبيق محرابي">
+            <div class="phone-screen">
+              <div class="phone-statusbar">
+                <span id="mock-clock">16:31</span>
+                <span class="phone-notch" aria-hidden="true"></span>
+                <span>5G • 94%</span>
+              </div>
+
+              <div class="phone-hero-card">
+                <div class="phone-eyebrow">
+                  <span data-i18n="mock_app_label">محرابي • مكة المكرمة</span>
+                  <span id="mock-hijri">١١ رجب ١٤٤٨</span>
+                </div>
+                <div class="phone-next-prayer" id="mock-next-title" data-i18n="mock_next_prayer">الصلاة القادمة: المغرب</div>
+                <div class="phone-countdown" id="mock-countdown" aria-live="polite">01:24:18</div>
+                <div class="remaining-bar-wrap">
+                  <div class="remaining-bar-meta">
+                    <span data-i18n="mock_bar_label">شريط الوقت المتبقي للأذان</span>
+                    <span id="mock-bar-percent">68%</span>
+                  </div>
+                  <div class="remaining-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="68" id="mock-progressbar">
+                    <div class="remaining-bar-fill" id="mock-bar-fill"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="phone-body" id="phone-panel" aria-live="polite">
+                <!-- Populated & updated safely by app.js -->
+              </div>
+            </div>
+          </div>
+
+          <div class="phone-tabs" role="tablist" aria-label="شاشات معاينة التطبيق">
+            <button type="button" class="phone-tab-btn" role="tab" aria-selected="true" data-preview="prayers" data-i18n="tab_prayers">المواقيت</button>
+            <button type="button" class="phone-tab-btn" role="tab" aria-selected="false" data-preview="alert" data-i18n="tab_alert">تنبيه الأذان</button>
+            <button type="button" class="phone-tab-btn" role="tab" aria-selected="false" data-preview="quran" data-i18n="tab_quran">القرآن</button>
+            <button type="button" class="phone-tab-btn" role="tab" aria-selected="false" data-preview="qibla" data-i18n="tab_qibla">القبلة</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Highlights Ribbon -->
+    <section class="stats-ribbon" aria-label="أرقام ومزايا سريعة">
+      <div class="container stats-grid">
+        <div class="stat-item">
+          <div class="stat-value">0%</div>
+          <div class="stat-label" data-i18n="stat_ads">إعلانات أو نوافذ مزعجة</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">+12</div>
+          <div class="stat-label" data-i18n="stat_tools">خدمة وأداة إسلامية متكاملة</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">114</div>
+          <div class="stat-label" data-i18n="stat_surahs">سورة مع التلاوات والختم الجماعي</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">3</div>
+          <div class="stat-label" data-i18n="stat_langs">لغات مدعومة بالكامل</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Features Grid -->
+    <section class="section" id="features" aria-labelledby="features-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-i18n="features_eyebrow">كل ما يحتاجه المسلم في مكان واحد</span>
+          <h2 id="features-heading" data-i18n="features_title">منظومة عبادة متكاملة بتصميم هادئ ومتقن</h2>
+          <p class="lead" data-i18n="features_lead">صُمم محرابي بعناية ليجمع الدقة الفلكية والبساطة اليومية، مع أداء سريع يعمل حتى دون اتصال بالإنترنت.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+            </div>
+            <h3 data-i18n="feat_1_title">مواقيت صلاة فلكية دقيقة</h3>
+            <p data-i18n="feat_1_desc">دعم أشهر الهيئات العالمية (أم القرى، رابطة العالم الإسلامي، الهيئة المصرية، إيسنا والمغرب)، المذهبين الشافعي والحنفي، تعديل الدقائق اليدوي، ووضع السفر ورخصة القصر.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </div>
+            <h3 data-i18n="feat_2_title">القرآن الكريم والختم العائلي</h3>
+            <p data-i18n="feat_2_desc">قراءة مريحة بخط أميري واضح مع البحث الفوري، العلامات المرجعية، التلاوات الصوتية لعدة قراء، وإمكانية إنشاء مجموعات ختم جماعي مع العائلة والأصدقاء.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+            </div>
+            <h3 data-i18n="feat_3_title">بوصلة القبلة والمساجد القريبة</h3>
+            <p data-i18n="feat_3_desc">تحديد اتجاه الكعبة المشرفة بحسابات الجيروسكوب والانحراف المغناطيسي الدقيق، مع خريطة وقائمة بالمساجد القريبة منك ومسافتها.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
+            <h3 data-i18n="feat_4_title">الأذكار والمسبحة الإلكترونية</h3>
+            <p data-i18n="feat_4_desc">أذكار الصباح والمساء والنوم وما بعد الصلاة مع عدّادات تفاعلية واهتزاز لطيف ومسبحة رقمية مخصصة لتكرار الذكر بسكينة.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            </div>
+            <h3 data-i18n="feat_5_title">متتبع العبادات وركن رمضان</h3>
+            <p data-i18n="feat_5_desc">توثيق الصلوات اليومية في المسجد أو في وقتها، متابعة الصيام والسنن والقيام، وإمساكية رمضان ومواقيت السحور والإفطار مع مزامنة سحابية اختيارية.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <h3 data-i18n="feat_6_title">التقويم الهجري، الحديث والزكاة</h3>
+            <p data-i18n="feat_6_desc">تقويم هجري وميلادي قابل لتعديل الهلال، مكتبة أحاديث نبوية مختارة، أسماء الله الحسنى، وأداة حاسبة الزكاة الإرشادية.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Smart Adaptive Alerts & Remaining Time Bar Showcase -->
+    <section class="section section-alt" id="alerts" aria-labelledby="alerts-heading">
+      <div class="container split-showcase">
+        <div>
+          <span class="eyebrow" data-i18n="alerts_eyebrow">إشعارات مصممة بهوية محرابي</span>
+          <h2 id="alerts-heading" data-i18n="alerts_title">تنبيهات أذان ذكية وشريط حيّ للوقت المتبقي</h2>
+          <p class="lead" data-i18n="alerts_lead">تتكيّف تنبيهات محرابي بذكاء مع حالة هاتفك لترافقك دون إزعاج وبنفس جمال تصميم التطبيق حتى عند إغلاقه.</p>
+
+          <ul class="checklist">
+            <li>
+              <span class="check-dot" aria-hidden="true">✓</span>
+              <div>
+                <strong data-i18n="alert_pt_1_t">عرض ذكي وتكيّفي تلقائي:</strong>
+                <span data-i18n="alert_pt_1_d">يفتح التنبيه بملء الشاشة عند قفل الهاتف أو عدم استخدام أي تطبيق، ويظهر كإشعار أنيق مصغّر أثناء استخدام التطبيقات الأخرى مع زر فوري للفتح بملء الشاشة.</span>
+              </div>
+            </li>
+            <li>
+              <span class="check-dot" aria-hidden="true">✓</span>
+              <div>
+                <strong data-i18n="alert_pt_2_t">عدّاد حيّ يتحدث تلقائياً:</strong>
+                <span data-i18n="alert_pt_2_d">يعرض الوقت المتبقي بالثواني والدقائق دون توقف في التذكير المسبق قبل الصلاة وفي الإشعار المستمر على شريط التنبيهات.</span>
+              </div>
+            </li>
+            <li>
+              <span class="check-dot" aria-hidden="true">✓</span>
+              <div>
+                <strong data-i18n="alert_pt_3_t">شريط بصري للوقت المتبقي:</strong>
+                <span data-i18n="alert_pt_3_d">شريط تقدم ذهبي يوضّح نسبة الوقت المتبقي حتى دخول وقت الصلاة القادمة مع إمكانية التحكم الكامل به من الإعدادات.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="notif-stack" aria-label="أمثلة على بطاقات إشعارات محرابي">
+          <div class="notif-mock">
+            <div class="notif-mock-head">
+              <span data-i18n="notif_pre_eyebrow">استعد للصلاة • محرابي</span>
+              <span data-i18n="notif_pre_badge">متبقي 14:32</span>
+            </div>
+            <div class="notif-mock-title" data-i18n="notif_pre_title">اقترب أذان صلاة المغرب (18:12)</div>
+            <p class="notif-mock-sub" data-i18n="notif_pre_sub">بادر بالوضوء والسكينة قبل دخول الوقت</p>
+            <div class="remaining-bar-wrap">
+              <div class="remaining-bar-meta">
+                <span data-i18n="mock_bar_label">شريط الوقت المتبقي للأذان</span>
+                <span>72%</span>
+              </div>
+              <div class="remaining-bar-track">
+                <div class="remaining-bar-fill w-72"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="notif-mock">
+            <div class="notif-mock-head">
+              <span data-i18n="notif_ongoing_eyebrow">محرابي • الشريط المستمر</span>
+              <span data-i18n="notif_ongoing_badge">صامت • تحديث تلقائي</span>
+            </div>
+            <div class="notif-mock-title" data-i18n="notif_ongoing_title">الصلاة القادمة: العشاء (19:38)</div>
+            <div class="remaining-bar-wrap">
+              <div class="remaining-bar-meta">
+                <span data-i18n="notif_ongoing_prev">المغرب 18:12</span>
+                <span data-i18n="notif_ongoing_next">العشاء 19:38</span>
+              </div>
+              <div class="remaining-bar-track">
+                <div class="remaining-bar-fill w-46"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sanctuary Accent Themes Live Demo -->
+    <section class="section" id="themes" aria-labelledby="themes-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-i18n="themes_eyebrow">تخصيص يعكس ذوقك ووقتك</span>
+          <h2 id="themes-heading" data-i18n="themes_title">أربع لوحات لونية مستوحاة من العمارة الإسلامية</h2>
+          <p class="lead" data-i18n="themes_lead">جرّب التبديل المباشر بين لوحات محرابي اللونية الأربعة والمظهرين الفاتح والداكن مباشرةً على هذه الصفحة.</p>
+
+          <div class="palette-bar" role="group" aria-label="اختيار اللوحة اللونية">
+            <button type="button" class="palette-btn" data-palette-choice="emerald" aria-pressed="true">
+              <span class="swatch swatch-emerald" aria-hidden="true"></span>
+              <span data-i18n="pal_emerald">الزمرد الأندلسي</span>
+            </button>
+            <button type="button" class="palette-btn" data-palette-choice="gold" aria-pressed="false">
+              <span class="swatch swatch-gold" aria-hidden="true"></span>
+              <span data-i18n="pal_gold">الذهب الصحراوي</span>
+            </button>
+            <button type="button" class="palette-btn" data-palette-choice="sapphire" aria-pressed="false">
+              <span class="swatch swatch-sapphire" aria-hidden="true"></span>
+              <span data-i18n="pal_sapphire">الياقوت الملكي</span>
+            </button>
+            <button type="button" class="palette-btn" data-palette-choice="olive" aria-pressed="false">
+              <span class="swatch swatch-olive" aria-hidden="true"></span>
+              <span data-i18n="pal_olive">الزيتون المبارك</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Accessible FAQ Accordion -->
+    <section class="section section-alt" id="faq" aria-labelledby="faq-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-i18n="faq_eyebrow">إجابات واضحة وشفافة</span>
+          <h2 id="faq-heading" data-i18n="faq_title">الأسئلة الشائعة حول محرابي</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>
+              <button type="button" class="faq-trigger" aria-expanded="true" aria-controls="faq-p1" id="faq-b1">
+                <span data-i18n="faq_1_q">هل تطبيق محرابي مجاني حقاً وهل يحتوي على إعلانات؟</span>
+                <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-p1" role="region" aria-labelledby="faq-b1">
+              <p data-i18n="faq_1_a">نعم، محرابي مجاني بالكامل وخالٍ تماماً من الإعلانات أو شبكات التتبع التجاري حفاظاً على الخشوع والسكينة أثناء العبادة وتلاوة القرآن.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-p2" id="faq-b2">
+                <span data-i18n="faq_2_q">هل يعمل التطبيق بدون اتصال بالإنترنت أو تسجيل دخول؟</span>
+                <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-p2" role="region" aria-labelledby="faq-b2" hidden>
+              <p data-i18n="faq_2_a">جميع الميزات الأساسية (حساب مواقيت الصلاة، الأذان، القرآن، الأذكار، المسبحة، والقبلة) تعمل محلياً دون إنترنت أو حساب. تسجيل الدخول بحساب Google اختياري فقط للمزامنة السحابية ومجموعات الختم العائلية.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-p3" id="faq-b3">
+                <span data-i18n="faq_3_q">كيف يتعامل التطبيق مع بيانات الموقع الجغرافي (GPS)؟</span>
+                <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-p3" role="region" aria-labelledby="faq-b3" hidden>
+              <p data-i18n="faq_3_a">يُستخدم الموقع الجغرافي حصراً لحساب مواقيت الصلاة واتجاه القبلة وإظهار المساجد القريبة، ولا يُباع أو يُشارك مع أي طرف تسويقي. ويمكنك دائماً اختيار مدينتك يدوياً دون منح إذن GPS.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-p4" id="faq-b4">
+                <span data-i18n="faq_4_q">هل يمكنني التحكم في فتح التنبيه بملء الشاشة أو كإشعار مصغّر؟</span>
+                <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-p4" role="region" aria-labelledby="faq-b4" hidden>
+              <p data-i18n="faq_4_a">نعم، يوفّر التطبيق ثلاثة أوضاع مرنة داخل الإعدادات: الوضع الذكي التكيّفي، العرض الدائم بملء الشاشة، أو الإشعار المصغّر فقط، مع إمكانية اختيار تطبيق ذلك على الأذان والتذكير المسبق وشريط الوقت المتبقي.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download CTA Banner -->
+    <section class="section" id="download" aria-labelledby="download-heading">
+      <div class="container">
+        <div class="cta-banner">
+          <span class="eyebrow eyebrow-gold" data-i18n="cta_eyebrow">متاح لأجهزة أندرويد (Android 7.0+)</span>
+          <h2 id="download-heading" data-i18n="cta_title">اجعل «محرابي» رفيقك الهادئ في كل صلاة</h2>
+          <p data-i18n="cta_desc">تطبيق خفيف، سريع، مصمم بمعايير Material 3 الحديثة، ويمنحك السكينة الكاملة دون إعلانات أو تشتيت.</p>
+          <div class="hero-cta cta-centered">
+            <a href="./privacy.html" class="btn btn-gold" data-i18n="cta_privacy_review">اطّلع على التزام الخصوصية</a>
+            <a href="mailto:hamidolit03@gmail.com?subject=Mihrabi%20App%20Inquiry" class="btn btn-glass" data-i18n="cta_contact">تواصل مع فريق محرابي</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="./index.html" class="brand footer-brand">
+            <img src="./assets/logo.svg" alt="" width="40" height="40">
+            <span data-i18n="brand_name">محرابي</span>
+          </a>
+          <p class="lead footer-about-text" data-i18n="footer_about">
+            مبادرة تقنية إسلامية متكاملة تجمع مواقيت الصلاة، القرآن الكريم، القبلة، الأذكار، وتتبع العبادات في تجربة مجانية خالية من الإعلانات.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-title" data-i18n="footer_col_app">التطبيق</div>
+          <ul class="footer-links">
+            <li><a href="#features" data-i18n="nav_features">المميزات</a></li>
+            <li><a href="#alerts" data-i18n="nav_alerts">التنبيهات الذكية</a></li>
+            <li><a href="#themes" data-i18n="nav_themes">الهوية والألوان</a></li>
+            <li><a href="#faq" data-i18n="nav_faq">الأسئلة الشائعة</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-title" data-i18n="footer_col_legal">الشفافية والسياسات</div>
+          <ul class="footer-links">
+            <li><a href="./privacy.html" data-i18n="nav_privacy">سياسة الخصوصية</a></li>
+            <li><a href="./terms.html" data-i18n="nav_terms">شروط الاستخدام</a></li>
+            <li><a href="./privacy.html#data-safety" data-i18n="footer_data_safety">أمان البيانات وحذف الحساب</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-title" data-i18n="footer_col_contact">التواصل والدعم</div>
+          <ul class="footer-links">
+            <li><a href="mailto:hamidolit03@gmail.com">hamidolit03@gmail.com</a></li>
+            <li><span data-i18n="footer_version">الإصدار 2.0 • Android</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span data-i18n="footer_copy">© 2026 تطبيق محرابي (Mihrabi). جميع الحقوق محفوظة.</span>
+        <span class="quran-serif" data-i18n="footer_ayah">﴿إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَوْقُوتًا﴾</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
