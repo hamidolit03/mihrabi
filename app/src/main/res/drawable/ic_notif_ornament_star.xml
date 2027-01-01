@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+    <!-- Rub el Hizb 8-pointed Islamic geometric star watermark -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#22FFE7B3"
+        android:strokeWidth="1.6"
+        android:pathData="M22,22 L74,22 L74,74 L22,74 Z" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#22FFE7B3"
+        android:strokeWidth="1.6"
+        android:pathData="M48,11 L85,48 L48,85 L11,48 Z" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#1BFFE7B3"
+        android:strokeWidth="1.2"
+        android:pathData="M48,27 A21,21 0 1,0 48,69 A21,21 0 1,0 48,27 Z" />
+</vector>

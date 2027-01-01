@@ -1,0 +1,277 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: deny all reads and writes by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Shared hardened primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isValidPrayerStatus(status) {
+      return status is string && status in ['NONE', 'ON_TIME', 'LATE', 'MOSQUE'];
+    }
+
+    // Entity Validation Blueprints
+    function isValidUserProfile(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80 &&
+             data.language is string && data.language in ['ar', 'en', 'fr'] &&
+             data.calcMethod is string && data.calcMethod.size() >= 1 && data.calcMethod.size() <= 40 &&
+             data.asrMethod is string && data.asrMethod in ['SHAFI', 'HANAFI'] &&
+             data.hijriOffset is int && data.hijriOffset >= -2 && data.hijriOffset <= 2 &&
+             data.totalTasbih is int && data.totalTasbih >= 0 && data.totalTasbih <= 100000000 &&
+             data.qadaFastingRemaining is int && data.qadaFastingRemaining >= 0 && data.qadaFastingRemaining <= 1000 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidWorshipLog(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.dateKey is string && data.dateKey.size() >= 8 && data.dateKey.size() <= 20 &&
+             isValidPrayerStatus(data.fajrStatus) &&
+             isValidPrayerStatus(data.dhuhrStatus) &&
+             isValidPrayerStatus(data.asrStatus) &&
+             isValidPrayerStatus(data.maghribStatus) &&
+             isValidPrayerStatus(data.ishaStatus) &&
+             data.witrDone is bool &&
+             data.duhaDone is bool &&
+             data.qiyamDone is bool &&
+             data.fastingDone is bool &&
+             data.taraweehDone is bool &&
+             data.tasbihCount is int && data.tasbihCount >= 0 && data.tasbihCount <= 100000 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidQuranBookmark(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.surahNumber is int && data.surahNumber >= 1 && data.surahNumber <= 114 &&
+             data.surahName is string && data.surahName.size() >= 1 && data.surahName.size() <= 80 &&
+             data.ayahNumber is int && data.ayahNumber >= 1 && data.ayahNumber <= 286 &&
+             (!('note' in data) || (data.note is string && data.note.size() <= 500)) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidCustomDhikr(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+             data.arabicText is string && data.arabicText.size() >= 1 && data.arabicText.size() <= 1000 &&
+             data.targetCount is int && data.targetCount >= 1 && data.targetCount <= 10000 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidKhatmGroup(data) {
+      return data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128 &&
+             data.title is string && data.title.size() >= 2 && data.title.size() <= 100 &&
+             data.description is string && data.description.size() <= 300 &&
+             data.inviteCode is string && data.inviteCode.size() >= 4 && data.inviteCode.size() <= 12 &&
+             data.memberUids is list && data.memberUids.size() >= 1 && data.memberUids.size() <= 50 &&
+             data.memberUids[0] is string &&
+             data.completedJuz is list && data.completedJuz.size() <= 30 &&
+             (data.completedJuz.size() == 0 || data.completedJuz[0] is int) &&
+             data.status is string && data.status in ['ACTIVE', 'COMPLETED'] &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    // 1. User Profile & Sync Root
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'displayName', 'language', 'calcMethod', 'asrMethod',
+                         'hijriOffset', 'totalTasbih', 'qadaFastingRemaining', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'displayName', 'language', 'calcMethod', 'asrMethod',
+                         'hijriOffset', 'totalTasbih', 'qadaFastingRemaining', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidUserProfile(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       isValidUserProfile(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'displayName', 'language', 'calcMethod', 'asrMethod',
+                         'hijriOffset', 'totalTasbih', 'qadaFastingRemaining', 'updatedAt'
+                       ]);
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      // 2. Daily Worship Logs Subcollection
+      match /worship_logs/{dateKey} {
+        allow get: if isOwner(userId) && isValidId(dateKey);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(dateKey) &&
+                         incoming().keys().hasAll([
+                           'userId', 'dateKey', 'fajrStatus', 'dhuhrStatus', 'asrStatus',
+                           'maghribStatus', 'ishaStatus', 'witrDone', 'duhaDone', 'qiyamDone',
+                           'fastingDone', 'taraweehDone', 'tasbihCount', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'dateKey', 'fajrStatus', 'dhuhrStatus', 'asrStatus',
+                           'maghribStatus', 'ishaStatus', 'witrDone', 'duhaDone', 'qiyamDone',
+                           'fastingDone', 'taraweehDone', 'tasbihCount', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidWorshipLog(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(dateKey) &&
+                         isValidWorshipLog(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().dateKey == existing().dateKey &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'fajrStatus', 'dhuhrStatus', 'asrStatus', 'maghribStatus', 'ishaStatus',
+                           'witrDone', 'duhaDone', 'qiyamDone', 'fastingDone', 'taraweehDone',
+                           'tasbihCount', 'updatedAt'
+                         ]);
+
+        allow delete: if isOwner(userId) && isValidId(dateKey);
+      }
+
+      // 3. Quran Bookmarks Subcollection
+      match /quran_bookmarks/{bookmarkId} {
+        allow get: if isOwner(userId) && isValidId(bookmarkId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(bookmarkId) &&
+                         incoming().keys().hasAll([
+                           'userId', 'surahNumber', 'surahName', 'ayahNumber', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'surahNumber', 'surahName', 'ayahNumber', 'note', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidQuranBookmark(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(bookmarkId) &&
+                         isValidQuranBookmark(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'surahNumber', 'surahName', 'ayahNumber', 'note', 'updatedAt'
+                         ]);
+
+        allow delete: if isOwner(userId) && isValidId(bookmarkId);
+      }
+
+      // 4. Custom Adhkar Subcollection
+      match /custom_adhkar/{dhikrId} {
+        allow get: if isOwner(userId) && isValidId(dhikrId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(dhikrId) &&
+                         incoming().keys().hasAll([
+                           'userId', 'title', 'arabicText', 'targetCount', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'title', 'arabicText', 'targetCount', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidCustomDhikr(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(dhikrId) &&
+                         isValidCustomDhikr(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'title', 'arabicText', 'targetCount', 'updatedAt'
+                         ]);
+
+        allow delete: if isOwner(userId) && isValidId(dhikrId);
+      }
+    }
+
+    // 5. Collaborative Quran Khatm Circles
+    match /khatm_groups/{groupId} {
+      allow get: if isSignedIn() && isValidId(groupId) && request.auth.uid in resource.data.memberUids;
+      allow list: if isSignedIn() && request.auth.uid in resource.data.memberUids;
+
+      allow create: if isSignedIn() &&
+                       isValidId(groupId) &&
+                       incoming().keys().hasAll([
+                         'ownerId', 'title', 'description', 'inviteCode',
+                         'memberUids', 'completedJuz', 'status', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'ownerId', 'title', 'description', 'inviteCode',
+                         'memberUids', 'completedJuz', 'status', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidKhatmGroup(incoming()) &&
+                       incoming().ownerId == request.auth.uid &&
+                       incoming().memberUids.size() == 1 &&
+                       request.auth.uid in incoming().memberUids &&
+                       incoming().status == 'ACTIVE';
+
+      allow update: if isSignedIn() &&
+                       isValidId(groupId) &&
+                       isValidKhatmGroup(incoming()) &&
+                       existing().status != 'COMPLETED' &&
+                       incoming().ownerId == existing().ownerId &&
+                       incoming().inviteCode == existing().inviteCode &&
+                       incoming().createdAt == existing().createdAt && (
+                         // Action 1: Existing member updates Juz completion or marks completed
+                         (
+                           request.auth.uid in existing().memberUids &&
+                           incoming().memberUids == existing().memberUids &&
+                           incoming().diff(existing()).affectedKeys().hasOnly(['completedJuz', 'status', 'updatedAt'])
+                         ) ||
+                         // Action 2: Owner updates title/description/progress
+                         (
+                           existing().ownerId == request.auth.uid &&
+                           incoming().memberUids == existing().memberUids &&
+                           incoming().diff(existing()).affectedKeys().hasOnly(['title', 'description', 'completedJuz', 'status', 'updatedAt'])
+                         ) ||
+                         // Action 3: Signed-in user joins active circle by group ID
+                         (
+                           !(request.auth.uid in existing().memberUids) &&
+                           existing().status == 'ACTIVE' &&
+                           incoming().memberUids.size() == existing().memberUids.size() + 1 &&
+                           request.auth.uid in incoming().memberUids &&
+                           incoming().memberUids.hasAll(existing().memberUids) &&
+                           incoming().diff(existing()).affectedKeys().hasOnly(['memberUids', 'updatedAt'])
+                         )
+                       );
+
+      allow delete: if isSignedIn() && isValidId(groupId) && existing().ownerId == request.auth.uid;
+    }
+  }
+}

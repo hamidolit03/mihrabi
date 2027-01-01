@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <!-- Intricate Moroccan 8-point & 16-point Zellige medallion vector matching Mihrab's art_moroccan motif -->
+    <!-- Outer rotated squares -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#2AE8C476"
+        android:strokeWidth="1.4"
+        android:pathData="M24,24 L96,24 L96,96 L24,96 Z" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#2AE8C476"
+        android:strokeWidth="1.4"
+        android:pathData="M60,9 L111,60 L60,111 L9,60 Z" />
+    <!-- Secondary inner 22.5-deg star octagon -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#22FFE7B3"
+        android:strokeWidth="1.1"
+        android:pathData="M60,18 L76,24 L96,24 L96,44 L102,60 L96,76 L96,96 L76,96 L60,102 L44,96 L24,96 L24,76 L18,60 L24,44 L24,24 L44,24 Z" />
+    <!-- Concentric geometric rings -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#24FFE7B3"
+        android:strokeWidth="1.2"
+        android:pathData="M60,26 A34,34 0 1,0 60,94 A34,34 0 1,0 60,26 Z" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#1FFFE7B3"
+        android:strokeWidth="1.0"
+        android:pathData="M60,38 A22,22 0 1,0 60,82 A22,22 0 1,0 60,38 Z" />
+    <!-- Inner 8-pointed star -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#2EE8C476"
+        android:strokeWidth="1.1"
+        android:pathData="M60,40 L65,50 L75,45 L70,55 L80,60 L70,65 L75,75 L65,70 L60,80 L55,70 L45,75 L50,65 L40,60 L50,55 L45,45 L55,50 Z" />
+    <!-- Radial filigree spokes -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#1AE8C476"
+        android:strokeWidth="0.9"
+        android:pathData="M60,12 L60,38 M60,82 L60,108 M12,60 L38,60 M82,60 L108,60 M26,26 L44,44 M76,76 L94,94 M94,26 L76,44 M44,76 L26,94" />
+</vector>

@@ -1,0 +1,113 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User preferences and summary metrics for Mihrab cloud sync.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "displayName": { "type": "string", "description": "Display name shown in Khatm groups." },
+        "language": { "type": "string", "enum": ["ar", "en", "fr"], "description": "Preferred app language." },
+        "calcMethod": { "type": "string", "description": "Prayer time calculation method key." },
+        "asrMethod": { "type": "string", "enum": ["SHAFI", "HANAFI"], "description": "Asr juristic school." },
+        "hijriOffset": { "type": "integer", "description": "Hijri date sighting offset in days (-2 to 2)." },
+        "totalTasbih": { "type": "integer", "description": "Lifetime tasbih count." },
+        "qadaFastingRemaining": { "type": "integer", "description": "Remaining makeup fasting days." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on last update (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "displayName", "language", "calcMethod", "asrMethod", "hijriOffset", "totalTasbih", "qadaFastingRemaining", "createdAt", "updatedAt"]
+    },
+    "WorshipLog": {
+      "title": "WorshipLog",
+      "description": "Daily worship tracking record (prayers, sunnah, fasting, tasbih).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "dateKey": { "type": "string", "description": "ISO date key YYYY-MM-DD." },
+        "fajrStatus": { "type": "string", "enum": ["NONE", "ON_TIME", "LATE", "MOSQUE"] },
+        "dhuhrStatus": { "type": "string", "enum": ["NONE", "ON_TIME", "LATE", "MOSQUE"] },
+        "asrStatus": { "type": "string", "enum": ["NONE", "ON_TIME", "LATE", "MOSQUE"] },
+        "maghribStatus": { "type": "string", "enum": ["NONE", "ON_TIME", "LATE", "MOSQUE"] },
+        "ishaStatus": { "type": "string", "enum": ["NONE", "ON_TIME", "LATE", "MOSQUE"] },
+        "witrDone": { "type": "boolean" },
+        "duhaDone": { "type": "boolean" },
+        "qiyamDone": { "type": "boolean" },
+        "fastingDone": { "type": "boolean" },
+        "taraweehDone": { "type": "boolean" },
+        "tasbihCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "dateKey", "fajrStatus", "dhuhrStatus", "asrStatus", "maghribStatus", "ishaStatus", "witrDone", "duhaDone", "qiyamDone", "fastingDone", "taraweehDone", "tasbihCount", "createdAt", "updatedAt"]
+    },
+    "QuranBookmark": {
+      "title": "QuranBookmark",
+      "description": "Saved Quran ayah bookmark and optional reflection note.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "surahNumber": { "type": "integer" },
+        "surahName": { "type": "string" },
+        "ayahNumber": { "type": "integer" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "surahNumber", "surahName", "ayahNumber", "createdAt", "updatedAt"]
+    },
+    "CustomDhikr": {
+      "title": "CustomDhikr",
+      "description": "User-authored custom dhikr or dua with target repetition count.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "arabicText": { "type": "string" },
+        "targetCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "title", "arabicText", "targetCount", "createdAt", "updatedAt"]
+    },
+    "KhatmGroup": {
+      "title": "KhatmGroup",
+      "description": "Collaborative Quran Khatm circle tracking completed Juz parts.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "inviteCode": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "completedJuz": { "type": "array" },
+        "status": { "type": "string", "enum": ["ACTIVE", "COMPLETED"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["ownerId", "title", "description", "inviteCode", "memberUids", "completedJuz", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-isolated user profile and sync metadata."
+    },
+    "/users/{userId}/worship_logs/{dateKey}": {
+      "schema": { "$ref": "#/entities/WorshipLog" },
+      "description": "Per-user daily worship log documents keyed by YYYY-MM-DD."
+    },
+    "/users/{userId}/quran_bookmarks/{bookmarkId}": {
+      "schema": { "$ref": "#/entities/QuranBookmark" },
+      "description": "Per-user Quran bookmarks and notes."
+    },
+    "/users/{userId}/custom_adhkar/{dhikrId}": {
+      "schema": { "$ref": "#/entities/CustomDhikr" },
+      "description": "Per-user custom dhikr entries."
+    },
+    "/khatm_groups/{groupId}": {
+      "schema": { "$ref": "#/entities/KhatmGroup" },
+      "description": "Collaborative Quran Khatm circles scoped to memberUids."
+    }
+  }
+}
