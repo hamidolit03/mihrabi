@@ -545,7 +545,7 @@
         ]
       }[currentLang];
 
-      const list = el("div", "prayer-list-mini");
+      const list = el("div", "prayer-list-mini phone-panel-enter");
       prayers.forEach(([name, time, active]) => {
         const row = el("div", active ? "prayer-row-mini active" : "prayer-row-mini");
         row.appendChild(el("span", "", name));
@@ -581,7 +581,7 @@
         }
       }[currentLang];
 
-      const box = el("div", "phone-alert-card");
+      const box = el("div", "phone-alert-card phone-panel-enter");
       box.appendChild(el("div", "phone-eyebrow", copy.eyebrow));
       box.appendChild(el("div", "notif-mock-title", copy.title));
       box.appendChild(el("div", "notif-mock-sub", copy.sub));
@@ -612,7 +612,7 @@
         }
       }[currentLang];
 
-      const box = el("div", "phone-alert-card");
+      const box = el("div", "phone-alert-card phone-panel-enter");
       box.appendChild(el("div", "phone-eyebrow", copy.eyebrow));
       const ayah = el("div", "quran-serif phone-quran-ayah", copy.ayah);
       box.appendChild(ayah);
@@ -640,8 +640,28 @@
         }
       }[currentLang];
 
-      const box = el("div", "phone-alert-card");
+      const box = el("div", "phone-alert-card phone-panel-enter");
       box.appendChild(el("div", "phone-eyebrow", copy.eyebrow));
+
+      const dial = el("div", "qibla-dial");
+      const svgNS = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(svgNS, "svg");
+      svg.setAttribute("width", "38");
+      svg.setAttribute("height", "38");
+      svg.setAttribute("viewBox", "0 0 24 24");
+      svg.setAttribute("aria-hidden", "true");
+      svg.setAttribute("class", "qibla-needle");
+      const poly = document.createElementNS(svgNS, "polygon");
+      poly.setAttribute("points", "12 2 15.5 14 12 11.5 8.5 14 12 2");
+      poly.setAttribute("fill", "#F4D891");
+      const tail = document.createElementNS(svgNS, "polygon");
+      tail.setAttribute("points", "12 22 14.5 14 12 15.5 9.5 14 12 22");
+      tail.setAttribute("fill", "rgba(74, 210, 164, 0.7)");
+      svg.appendChild(poly);
+      svg.appendChild(tail);
+      dial.appendChild(svg);
+      box.appendChild(dial);
+
       box.appendChild(el("div", "notif-mock-title", copy.deg));
       box.appendChild(el("div", "notif-mock-sub", copy.sub));
       panel.appendChild(box);
@@ -719,6 +739,136 @@
     });
   }
 
+  function prefersReducedMotion() {
+    return Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }
+
+  function initScrollProgressAndHeader() {
+    const header = document.querySelector(".site-header");
+    if (!header) return;
+
+    const progress = el("div", "scroll-progress");
+    progress.setAttribute("aria-hidden", "true");
+    header.appendChild(progress);
+
+    let ticking = false;
+    const update = () => {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+      header.classList.toggle("is-scrolled", scrollTop > 20);
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, scrollTop / maxScroll)) : 0;
+      progress.style.transform = `scaleX(${ratio.toFixed(4)})`;
+      ticking = false;
+    };
+
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(update);
+      }
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+  }
+
+  function initScrollReveals() {
+    if (prefersReducedMotion() || typeof IntersectionObserver === "undefined") {
+      return;
+    }
+
+    document.documentElement.classList.add("reveal-ready");
+
+    const groups = [
+      { selector: ".section-header", className: "reveal", stagger: false },
+      { selector: ".stat-item", className: "reveal", stagger: true },
+      { selector: ".features-grid .card", className: "reveal", stagger: true },
+      { selector: ".checklist li", className: "reveal", stagger: true },
+      { selector: ".notif-mock", className: "reveal-scale", stagger: true },
+      { selector: ".palette-btn", className: "reveal", stagger: true },
+      { selector: ".faq-item", className: "reveal", stagger: true },
+      { selector: ".cta-banner", className: "reveal-scale", stagger: false },
+      { selector: ".legal-card", className: "reveal", stagger: true }
+    ];
+
+    const targets = [];
+    groups.forEach(({ selector, className, stagger }) => {
+      document.querySelectorAll(selector).forEach((node, idx) => {
+        node.classList.add(className);
+        if (stagger) {
+          const delayStep = (idx % 6) + 1;
+          node.classList.add(`reveal-delay-${delayStep}`);
+        }
+        targets.push(node);
+      });
+    });
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -36px 0px" }
+    );
+
+    targets.forEach((node) => observer.observe(node));
+  }
+
+  function initStatCounters() {
+    if (prefersReducedMotion() || typeof IntersectionObserver === "undefined") {
+      return;
+    }
+    const ribbon = document.querySelector(".stats-ribbon");
+    if (!ribbon) return;
+
+    const counters = Array.from(ribbon.querySelectorAll(".stat-value"))
+      .map((node) => {
+        const raw = (node.textContent || "").trim();
+        const match = raw.match(/^([+]?)(\d+)([%]?)$/);
+        if (!match) return null;
+        return {
+          node,
+          prefix: match[1],
+          target: parseInt(match[2], 10),
+          suffix: match[3]
+        };
+      })
+      .filter(Boolean);
+
+    if (!counters.length) return;
+
+    const animateAll = () => {
+      const duration = 900;
+      const start = performance.now();
+      const step = (now) => {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        counters.forEach(({ node, prefix, target, suffix }) => {
+          const val = Math.round(target * eased);
+          node.textContent = `${prefix}${val}${suffix}`;
+        });
+        if (t < 1) window.requestAnimationFrame(step);
+      };
+      window.requestAnimationFrame(step);
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          animateAll();
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.35 }
+    );
+    observer.observe(ribbon);
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     const savedTheme = safeStorageGet(STORAGE_KEYS.theme);
     const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
@@ -762,5 +912,8 @@
     initFaqAccordion();
     initMobileDrawer();
     startLivePreviewClock();
+    initScrollProgressAndHeader();
+    initScrollReveals();
+    initStatCounters();
   });
 })();
