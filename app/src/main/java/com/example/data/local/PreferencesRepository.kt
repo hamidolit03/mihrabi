@@ -79,7 +79,9 @@ data class UserSettings(
     val lastReadAyah: Int = 1,
     val selectedQariId: String = "ar.alafasy",
     val totalTasbihCount: Long = 0L,
-    val qadaFastingRemaining: Int = 0
+    val qadaFastingRemaining: Int = 0,
+    val appRatingStars: Int = 0,
+    val appRatingRatedAt: Long = 0L
 )
 
 class PreferencesRepository(private val context: Context) {
@@ -118,6 +120,8 @@ class PreferencesRepository(private val context: Context) {
         val QARI_ID = stringPreferencesKey("qari_id")
         val TOTAL_TASBIH = longPreferencesKey("total_tasbih")
         val QADA_FASTING = intPreferencesKey("qada_fasting")
+        val APP_RATING_STARS = intPreferencesKey("app_rating_stars")
+        val APP_RATING_RATED_AT = longPreferencesKey("app_rating_rated_at")
     }
 
     val settingsFlow: Flow<UserSettings> = context.mihrabDataStore.data
@@ -158,7 +162,9 @@ class PreferencesRepository(private val context: Context) {
                 lastReadAyah = p[Keys.LAST_AYAH] ?: 1,
                 selectedQariId = p[Keys.QARI_ID] ?: "ar.alafasy",
                 totalTasbihCount = p[Keys.TOTAL_TASBIH] ?: 0L,
-                qadaFastingRemaining = p[Keys.QADA_FASTING] ?: 0
+                qadaFastingRemaining = p[Keys.QADA_FASTING] ?: 0,
+                appRatingStars = (p[Keys.APP_RATING_STARS] ?: 0).coerceIn(0, 5),
+                appRatingRatedAt = p[Keys.APP_RATING_RATED_AT] ?: 0L
             )
         }
 
@@ -287,5 +293,13 @@ class PreferencesRepository(private val context: Context) {
 
     suspend fun setQadaFasting(days: Int) {
         context.mihrabDataStore.edit { it[Keys.QADA_FASTING] = days.coerceIn(0, 1000) }
+    }
+
+    suspend fun saveAppRating(stars: Int) {
+        val clamped = stars.coerceIn(1, 5)
+        context.mihrabDataStore.edit {
+            it[Keys.APP_RATING_STARS] = clamped
+            it[Keys.APP_RATING_RATED_AT] = System.currentTimeMillis()
+        }
     }
 }

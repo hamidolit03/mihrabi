@@ -701,6 +701,39 @@ class MihrabViewModel(
         }
     }
 
+    fun saveAppRating(stars: Int, openedStore: Boolean = false) {
+        val clamped = stars.coerceIn(1, 5)
+        viewModelScope.launch {
+            prefs.saveAppRating(clamped)
+            val lang = settings.value.language
+            showIslamicAlert(
+                title = L10n.tr(
+                    lang,
+                    "جزاك الله خيراً على تقييمك",
+                    "Thank You for Rating Mihrabi",
+                    "Merci pour votre évaluation"
+                ),
+                message = if (openedStore) {
+                    L10n.tr(
+                        lang,
+                        "تم حفظ تقييمك ($clamped/5 ★) وجارٍ فتح نافذة التقييم في متجر Google Play.",
+                        "Your rating ($clamped/5 ★) was saved and Google Play review is opening.",
+                        "Votre note ($clamped/5 ★) est enregistrée et Google Play s'ouvre."
+                    )
+                } else {
+                    L10n.tr(
+                        lang,
+                        "تم حفظ تقييمك لتطبيق محرابي ($clamped/5 ★). يسعدنا دائماً سماع مقترحاتك لتطوير التطبيق.",
+                        "Your rating ($clamped/5 ★) for Mihrabi has been saved. We always welcome your feedback.",
+                        "Votre note ($clamped/5 ★) pour Mihrabi a été enregistrée. Merci pour votre soutien."
+                    )
+                },
+                badgeText = "★ $clamped/5",
+                tone = IslamicAlertTone.ENABLED
+            )
+        }
+    }
+
     fun syncOngoingCountdownBar() {
         viewModelScope.launch(Dispatchers.IO) {
             val s = settings.value

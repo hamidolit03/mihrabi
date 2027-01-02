@@ -9,6 +9,7 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -41,11 +42,13 @@ import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.PhoneAndroid
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material.icons.filled.Schedule
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.material.icons.outlined.NotificationsOff
 import androidx.compose.material.icons.outlined.Shield
+import androidx.compose.material.icons.outlined.StarOutline
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -72,6 +75,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -100,8 +104,10 @@ import com.example.ui.components.IslamicValueSlider
 import com.example.ui.components.MihrabSegmentOption
 import com.example.ui.components.MihrabSegmentedSwitch
 import com.example.ui.components.PrayerAlertPreviewDialog
+import com.example.ui.components.RateAppDialog
 import com.example.ui.theme.AccentPalette
 import com.example.ui.theme.ThemeMode
+import com.example.ui.theme.rememberDayTimeAtmosphere
 import com.example.viewmodel.MihrabViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -119,6 +125,7 @@ fun SettingsScreen(
     var showCloudPanel by remember { mutableStateOf(false) }
     var showSilentModeConfirm by remember { mutableStateOf(false) }
     var showAlertPreviewDialog by remember { mutableStateOf(false) }
+    var showRateDialog by remember { mutableStateOf(false) }
     var expandCalcMethods by remember { mutableStateOf(false) }
     var expandManualOffsets by remember { mutableStateOf(false) }
     var expandPerPrayerAlerts by remember { mutableStateOf(false) }
@@ -159,6 +166,13 @@ fun SettingsScreen(
     val nextPrayer = remember(nowMillis, todaySchedule, tomorrowSchedule) {
         PrayerTimeCalculator.findNextPrayer(nowMillis, todaySchedule, tomorrowSchedule)
     }
+    val isDarkSurface = settings.themeMode == ThemeMode.DARK ||
+        (settings.themeMode == ThemeMode.SYSTEM && isSystemInDarkTheme())
+    val atmosphere = rememberDayTimeAtmosphere(
+        nowMillis = nowMillis,
+        todaySchedule = todaySchedule,
+        isDarkSurface = isDarkSurface
+    )
 
     val notificationPermissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission()
@@ -1123,7 +1137,111 @@ fun SettingsScreen(
                 }
             }
 
-            // 5. Privacy & Values Card
+            // 5. Rate Mihrabi Card
+            item {
+                val starGold = Color(0xFFD29A2B)
+                Card(
+                    shape = RoundedCornerShape(18.dp),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.25f)),
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f)
+                    ),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("settings_rate_app_card")
+                ) {
+                    Column(
+                        modifier = Modifier.padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Filled.Star,
+                                    contentDescription = null,
+                                    tint = starGold,
+                                    modifier = Modifier.size(22.dp)
+                                )
+                                Text(
+                                    text = L10n.tr(
+                                        lang,
+                                        "تقييم تطبيق محرابي",
+                                        "Rate Mihrabi App",
+                                        "Évaluer Mihrabi"
+                                    ),
+                                    style = MaterialTheme.typography.titleSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.primary
+                                )
+                            }
+                            Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+                                for (i in 1..5) {
+                                    val filled = settings.appRatingStars == 0 || i <= settings.appRatingStars
+                                    Icon(
+                                        imageVector = if (filled) Icons.Filled.Star else Icons.Outlined.StarOutline,
+                                        contentDescription = null,
+                                        tint = if (filled) starGold else MaterialTheme.colorScheme.outline,
+                                        modifier = Modifier.size(16.dp)
+                                    )
+                                }
+                            }
+                        }
+
+                        Text(
+                            text = if (settings.appRatingStars in 1..5) {
+                                L10n.tr(
+                                    lang,
+                                    "تقييمك المحفوظ: ★ ${settings.appRatingStars}/5 — شكراً لدعمك! يمكنك تحديث تقييمك أو نشره على Google Play في أي وقت.",
+                                    "Saved rating: ★ ${settings.appRatingStars}/5 — Thank you! Update or share your review on Google Play anytime.",
+                                    "Note enregistrée : ★ ${settings.appRatingStars}/5 — Merci ! Vous pouvez mettre à jour ou publier sur Google Play."
+                                )
+                            } else {
+                                L10n.tr(
+                                    lang,
+                                    "هل نال «محرابي» إعجابك؟ تقييمك الصادق يساعد الآخرين في اكتشاف تطبيق عبادة مجاني وخالٍ من الإعلانات.",
+                                    "Enjoying Mihrabi? Your honest rating helps others discover a free, ad-free worship companion.",
+                                    "Vous appréciez Mihrabi ? Votre avis aide d'autres utilisateurs à le découvrir."
+                                )
+                            },
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+
+                        Button(
+                            onClick = { showRateDialog = true },
+                            shape = RoundedCornerShape(14.dp),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(48.dp)
+                                .testTag("settings_rate_app_button")
+                        ) {
+                            Icon(
+                                imageVector = Icons.Filled.Star,
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp)
+                            )
+                            Spacer(Modifier.width(8.dp))
+                            Text(
+                                text = if (settings.appRatingStars in 1..5) {
+                                    L10n.tr(lang, "تحديث التقييم أو التقييم على المتجر", "Update or Rate on Play Store", "Modifier ou noter")
+                                } else {
+                                    L10n.tr(lang, "قيّم التطبيق الآن", "Rate App Now", "Évaluer maintenant")
+                                },
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
+                    }
+                }
+            }
+
+            // 6. Privacy & Values Card
             item {
                 Card(
                     shape = RoundedCornerShape(18.dp),
@@ -1194,6 +1312,18 @@ fun SettingsScreen(
             onDismiss = {
                 showAlertPreviewDialog = false
             }
+        )
+    }
+
+    if (showRateDialog) {
+        RateAppDialog(
+            lang = lang,
+            atmosphere = atmosphere,
+            savedStars = settings.appRatingStars,
+            onSaveRating = { stars, openedStore ->
+                viewModel.saveAppRating(stars, openedStore)
+            },
+            onDismiss = { showRateDialog = false }
         )
     }
 

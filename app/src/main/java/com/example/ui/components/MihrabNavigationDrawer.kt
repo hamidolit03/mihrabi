@@ -51,6 +51,7 @@ import androidx.compose.material.icons.filled.SelfImprovement
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Shield
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.TouchApp
 import androidx.compose.material.icons.outlined.AutoStories
 import androidx.compose.material.icons.outlined.BrightnessAuto
@@ -68,6 +69,7 @@ import androidx.compose.material.icons.outlined.Policy
 import androidx.compose.material.icons.outlined.SelfImprovement
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.Share
+import androidx.compose.material.icons.outlined.StarOutline
 import androidx.compose.material.icons.outlined.TouchApp
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -153,6 +155,7 @@ fun MihrabDrawerContent(
     val lang = settings.language
 
     var showSilentModeConfirm by remember { mutableStateOf(false) }
+    var showRateDialog by remember { mutableStateOf(false) }
     var showAboutDialog by remember { mutableStateOf(false) }
     var showPoliciesDialog by remember { mutableStateOf(false) }
 
@@ -580,9 +583,9 @@ fun MihrabDrawerContent(
                     onClick = {
                         val shareMsg = L10n.tr(
                             lang,
-                            "🕌 تطبيق محرابي — رفيقك اليومي لمواقيت الصلاة والأذان، القرآن الكريم، القبلة، الأذكار والمسبحة مجاناً وبدون إعلانات.",
-                            "🕌 Mihrabi — Your daily Islamic companion for accurate Prayer Times, Holy Quran, Qibla, Adhkar & Worship Tracker. Free & Ad-Free.",
-                            "🕌 Mihrabi — Votre compagnon islamique quotidien : horaires de prière, Coran, Qibla et Adhkar. Gratuit et sans publicité."
+                            "🕌 تطبيق محرابي — رفيقك اليومي لمواقيت الصلاة والأذان، القرآن الكريم، القبلة، الأذكار والمسبحة مجاناً وبدون إعلانات.\n$MIHRABI_WEBSITE_URL",
+                            "🕌 Mihrabi — Your daily Islamic companion for accurate Prayer Times, Holy Quran, Qibla, Adhkar & Worship Tracker. Free & Ad-Free.\n$MIHRABI_WEBSITE_URL",
+                            "🕌 Mihrabi — Votre compagnon islamique quotidien : horaires de prière, Coran, Qibla et Adhkar. Gratuit et sans publicité.\n$MIHRABI_WEBSITE_URL"
                         )
                         val shareIntent = Intent(Intent.ACTION_SEND).apply {
                             type = "text/plain"
@@ -600,6 +603,51 @@ fun MihrabDrawerContent(
                     modifier = Modifier
                         .padding(NavigationDrawerItemDefaults.ItemPadding)
                         .testTag("drawer_item_share")
+                )
+            }
+
+            item {
+                NavigationDrawerItem(
+                    label = {
+                        Text(
+                            text = L10n.tr(
+                                lang,
+                                "تقييم تطبيق محرابي",
+                                "Rate Mihrabi App",
+                                "Évaluer Mihrabi"
+                            ),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    },
+                    selected = false,
+                    onClick = { showRateDialog = true },
+                    icon = {
+                        Icon(
+                            imageVector = if (settings.appRatingStars > 0) Icons.Filled.Star else Icons.Outlined.StarOutline,
+                            contentDescription = null,
+                            tint = if (settings.appRatingStars > 0) Color(0xFFD29A2B) else MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    },
+                    badge = if (settings.appRatingStars in 1..5) {
+                        {
+                            Surface(
+                                shape = RoundedCornerShape(999.dp),
+                                color = MaterialTheme.colorScheme.secondaryContainer
+                            ) {
+                                Text(
+                                    text = "★ ${settings.appRatingStars}/5",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onSecondaryContainer,
+                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
+                                )
+                            }
+                        }
+                    } else null,
+                    modifier = Modifier
+                        .padding(NavigationDrawerItemDefaults.ItemPadding)
+                        .testTag("drawer_item_rate_app")
                 )
             }
 
@@ -721,6 +769,19 @@ fun MihrabDrawerContent(
             lang = lang,
             atmosphere = atmosphere,
             onDismiss = { showPoliciesDialog = false }
+        )
+    }
+
+    // "تقييم تطبيق محرابي" (Rate Mihrabi) Dialog
+    if (showRateDialog) {
+        RateAppDialog(
+            lang = lang,
+            atmosphere = atmosphere,
+            savedStars = settings.appRatingStars,
+            onSaveRating = { stars, openedStore ->
+                viewModel.saveAppRating(stars, openedStore)
+            },
+            onDismiss = { showRateDialog = false }
         )
     }
 }

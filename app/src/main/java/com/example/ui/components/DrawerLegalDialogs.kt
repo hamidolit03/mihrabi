@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -27,6 +28,7 @@ import androidx.compose.material.icons.filled.Gavel
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.NotificationsActive
+import androidx.compose.material.icons.filled.OpenInNew
 import androidx.compose.material.icons.filled.Policy
 import androidx.compose.material.icons.filled.Public
 import androidx.compose.material.icons.filled.Shield
@@ -52,9 +54,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
@@ -64,6 +68,10 @@ import com.example.i18n.L10n
 import com.example.ui.theme.AmiriFontFamily
 import com.example.ui.theme.AtmosphericSkyCanvas
 import com.example.ui.theme.DayTimeAtmosphere
+
+const val MIHRABI_WEBSITE_URL = "https://mihrabi.hamidolit.org/"
+const val MIHRABI_PRIVACY_URL = "https://mihrabi.hamidolit.org/privacy"
+const val MIHRABI_TERMS_URL = "https://mihrabi.hamidolit.org/terms"
 
 private data class PolicyClause(
     val icon: ImageVector,
@@ -85,6 +93,7 @@ fun AboutUsDialog(
     onOpenPolicies: () -> Unit,
     onDismiss: () -> Unit
 ) {
+    val uriHandler = LocalUriHandler.current
     val pillars = remember {
         listOf(
             PolicyClause(
@@ -210,6 +219,55 @@ fun AboutUsDialog(
                             )
                         }
                     }
+
+                    Surface(
+                        onClick = { runCatching { uriHandler.openUri(MIHRABI_WEBSITE_URL) } },
+                        color = MaterialTheme.colorScheme.surfaceContainer,
+                        shape = RoundedCornerShape(14.dp),
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.28f)),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 48.dp)
+                            .testTag("about_us_website_link")
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 14.dp, vertical = 12.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = L10n.tr(lang, "الموقع الرسمي", "Official Website", "Site officiel"),
+                                style = MaterialTheme.typography.labelLarge,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                            ) {
+                                Text(
+                                    text = "mihrabi.hamidolit.org",
+                                    style = MaterialTheme.typography.labelLarge,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.primary,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                                Icon(
+                                    imageVector = Icons.Filled.OpenInNew,
+                                    contentDescription = L10n.tr(
+                                        lang,
+                                        "فتح الموقع الرسمي",
+                                        "Open official website",
+                                        "Ouvrir le site officiel"
+                                    ),
+                                    tint = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier.size(16.dp)
+                                )
+                            }
+                        }
+                    }
                 }
 
                 HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.18f))
@@ -267,6 +325,7 @@ fun TermsAndPrivacyDialog(
     initialTab: Int = 0, // 0 = Privacy Policy, 1 = Terms of Use
     onDismiss: () -> Unit
 ) {
+    val uriHandler = LocalUriHandler.current
     var selectedTab by remember { mutableIntStateOf(initialTab) }
 
     val privacyClauses = remember {
@@ -451,16 +510,55 @@ fun TermsAndPrivacyDialog(
 
                 HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.18f))
 
-                Box(
+                Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 12.dp)
+                        .padding(horizontal = 16.dp, vertical = 12.dp),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
+                    val activePolicyUrl = if (selectedTab == 0) MIHRABI_PRIVACY_URL else MIHRABI_TERMS_URL
+                    Surface(
+                        onClick = { runCatching { uriHandler.openUri(activePolicyUrl) } },
+                        shape = RoundedCornerShape(14.dp),
+                        color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.65f),
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(48.dp)
+                            .testTag("terms_privacy_open_web_button")
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 10.dp),
+                            horizontalArrangement = Arrangement.Center,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(
+                                imageVector = Icons.Filled.OpenInNew,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                                modifier = Modifier.size(16.dp)
+                            )
+                            Spacer(Modifier.width(6.dp))
+                            Text(
+                                text = L10n.tr(
+                                    lang,
+                                    "فتح على الويب",
+                                    "Open Web Page",
+                                    "Ouvrir en ligne"
+                                ),
+                                style = MaterialTheme.typography.labelLarge,
+                                color = MaterialTheme.colorScheme.onSecondaryContainer,
+                                fontWeight = FontWeight.SemiBold,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                    }
                     Button(
                         onClick = onDismiss,
                         shape = RoundedCornerShape(14.dp),
                         modifier = Modifier
-                            .fillMaxWidth()
+                            .weight(0.9f)
                             .height(48.dp)
                             .testTag("terms_privacy_close_button")
                     ) {
